@@ -33,7 +33,8 @@ COPY docs /srv/shiny-server/docs
 
 # データベース用ディレクトリ作成と権限付与
 RUN mkdir -p /srv/shiny-server/data \
-    && chown shiny:shiny /srv/shiny-server/data
+    && chown -R shiny:shiny /srv/shiny-server/data \
+    && chmod 700 /srv/shiny-server/data
 
 RUN cp /srv/shiny-server/shiny-server.conf /etc/shiny-server/shiny-server.conf
 
